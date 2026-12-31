@@ -1,0 +1,771 @@
+{
+  "generated_at_utc": "2026-12-31T09:01:37.862178+00:00",
+  "raw_file": "D:\\HCL_Sales_ML_Project\\data\\raw\\sales_deals_revenue.csv",
+  "raw_sha256_before": "033C857377BD04A6DD2C8DD538AC44F12466CEFB12BFAE4CEB14CC131ECB97D6",
+  "raw_sha256_after": "033C857377BD04A6DD2C8DD538AC44F12466CEFB12BFAE4CEB14CC131ECB97D6",
+  "raw_sha256_unchanged": true,
+  "data_quality": {
+    "row_counts": {
+      "raw_rows": 5566,
+      "raw_columns": 25,
+      "exact_duplicates_removed": 66,
+      "cleaned_rows": 5500,
+      "cleaned_columns": 37
+    },
+    "missing_values_raw": {
+      "deal_id": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "sales_rep_id": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "industry": {
+        "missing_count": 392,
+        "missing_pct": 7.04
+      },
+      "company_size_employees": {
+        "missing_count": 243,
+        "missing_pct": 4.37
+      },
+      "lead_source": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "deal_stage": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "deal_amount_quoted": {
+        "missing_count": 468,
+        "missing_pct": 8.41
+      },
+      "num_touchpoints": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "num_meetings": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "num_emails_exchanged": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "discount_offered_percent": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "sales_cycle_days": {
+        "missing_count": 369,
+        "missing_pct": 6.63
+      },
+      "competitor_involved": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "region": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "product_category": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "renewal_flag": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "account_tenure_years": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "customer_satisfaction_score": {
+        "missing_count": 398,
+        "missing_pct": 7.15
+      },
+      "quarter": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "rep_experience_years": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "proposal_customization_score": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "decision_maker_engagement_score": {
+        "missing_count": 220,
+        "missing_pct": 3.95
+      },
+      "date_of_deal_creation": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "final_deal_revenue": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "deal_won": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      }
+    },
+    "missing_values_cleaned": {
+      "deal_id": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "sales_rep_id": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "industry": {
+        "missing_count": 389,
+        "missing_pct": 7.07
+      },
+      "company_size_employees": {
+        "missing_count": 256,
+        "missing_pct": 4.65
+      },
+      "lead_source": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "deal_stage": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "deal_amount_quoted": {
+        "missing_count": 483,
+        "missing_pct": 8.78
+      },
+      "num_touchpoints": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "num_meetings": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "num_emails_exchanged": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "discount_offered_percent": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "sales_cycle_days": {
+        "missing_count": 386,
+        "missing_pct": 7.02
+      },
+      "competitor_involved": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "region": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "product_category": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "renewal_flag": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "account_tenure_years": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "customer_satisfaction_score": {
+        "missing_count": 393,
+        "missing_pct": 7.15
+      },
+      "quarter": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "rep_experience_years": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "proposal_customization_score": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "decision_maker_engagement_score": {
+        "missing_count": 217,
+        "missing_pct": 3.95
+      },
+      "date_of_deal_creation": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "final_deal_revenue": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "deal_won": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "date_of_deal_creation_parsed": {
+        "missing_count": 313,
+        "missing_pct": 5.69
+      },
+      "days_since_reference": {
+        "missing_count": 313,
+        "missing_pct": 5.69
+      },
+      "deal_amount_raw_format": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "flag_date_ambiguous": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "flag_deal_amount_was_negative": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "flag_deal_amount_iqr_outlier": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "flag_company_size_was_negative": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "flag_company_size_was_fractional": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "flag_company_size_iqr_outlier": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "flag_sales_cycle_was_negative": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "flag_sales_cycle_was_fractional": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      },
+      "flag_revenue_outcome_inconsistent": {
+        "missing_count": 0,
+        "missing_pct": 0.0
+      }
+    },
+    "categorical_standardization": {
+      "industry_non_canonical_rows_fixed": 981,
+      "industry_acronym_preserved": "BFSI",
+      "competitor_involved_non_canonical_rows_fixed": 825,
+      "lead_source_typo_rows_fixed": 171,
+      "lead_source_typo_map": {
+        "Outboud": "Outbound",
+        "Referal": "Referral"
+      }
+    },
+    "deal_amount_quoted_cleaning": {
+      "raw_format_counts_dedup": {
+        "bare_numeric": 4278,
+        "missing": 459,
+        "usd_symbol": 382,
+        "inr_suffix": 381
+      },
+      "fx_conversion_applied": false,
+      "fx_note": "No unsupported FX conversion applied. Bare floats, '$' values, and 'INR' values share the same numeric scale empirically.",
+      "won_scale_verification_by_format": {
+        "bare_numeric": {
+          "won_count": 1866,
+          "median_quoted": 487545.79,
+          "median_rev_to_quoted_ratio": 0.9013
+        },
+        "usd_symbol": {
+          "won_count": 169,
+          "median_quoted": 491745.81,
+          "median_rev_to_quoted_ratio": 0.9081
+        },
+        "inr_suffix": {
+          "won_count": 159,
+          "median_quoted": 510724.0,
+          "median_rev_to_quoted_ratio": 0.9074
+        }
+      },
+      "parse_introduced_new_nulls": 0,
+      "negative_values_replaced_with_nan": 24,
+      "negative_deal_ids": [
+        "DEAL503225",
+        "DEAL503330",
+        "DEAL504141",
+        "DEAL504528",
+        "DEAL503422",
+        "DEAL503778",
+        "DEAL503301",
+        "DEAL501621",
+        "DEAL505382",
+        "DEAL503528",
+        "DEAL500615",
+        "DEAL504815",
+        "DEAL504320",
+        "DEAL503357",
+        "DEAL500691",
+        "DEAL500950",
+        "DEAL500767",
+        "DEAL503138",
+        "DEAL500578",
+        "DEAL500972",
+        "DEAL504033",
+        "DEAL503314",
+        "DEAL503342",
+        "DEAL505336"
+      ],
+      "iqr_stats_non_negative_uncapped": {
+        "q1": 267530.73,
+        "q3": 735945.19,
+        "iqr": 468414.46,
+        "lower_fence": -435090.96,
+        "upper_fence": 1438566.88
+      },
+      "iqr_outlier_count_flagged_not_capped": 51,
+      "values_gt_2m_count_preserved": 33
+    },
+    "company_size_employees_cleaning": {
+      "negative_values_replaced_with_nan": 15,
+      "negative_deal_ids": [
+        "DEAL505378",
+        "DEAL503665",
+        "DEAL503225",
+        "DEAL504193",
+        "DEAL501727",
+        "DEAL502677",
+        "DEAL503051",
+        "DEAL500700",
+        "DEAL502450",
+        "DEAL503502",
+        "DEAL503431",
+        "DEAL503486",
+        "DEAL500922",
+        "DEAL500249",
+        "DEAL500879"
+      ],
+      "positive_fractional_values_rounded_to_int": 37,
+      "positive_fractional_deal_ids": [
+        "DEAL500689",
+        "DEAL501406",
+        "DEAL500058",
+        "DEAL505390",
+        "DEAL504171",
+        "DEAL501123",
+        "DEAL502678",
+        "DEAL503622",
+        "DEAL500393",
+        "DEAL500335",
+        "DEAL504704",
+        "DEAL504281",
+        "DEAL503521",
+        "DEAL503474",
+        "DEAL501774",
+        "DEAL500442",
+        "DEAL501270",
+        "DEAL504367",
+        "DEAL500323",
+        "DEAL504672",
+        "DEAL505344",
+        "DEAL504663",
+        "DEAL502623",
+        "DEAL500140",
+        "DEAL503997",
+        "DEAL504461",
+        "DEAL503916",
+        "DEAL503028",
+        "DEAL505248",
+        "DEAL501274",
+        "DEAL501343",
+        "DEAL500656",
+        "DEAL501315",
+        "DEAL501633",
+        "DEAL505385",
+        "DEAL500775",
+        "DEAL500637"
+      ],
+      "iqr_stats_non_negative_uncapped": {
+        "q1": 111.75,
+        "q3": 558.0,
+        "iqr": 446.25,
+        "lower_fence": -557.625,
+        "upper_fence": 1227.375
+      },
+      "iqr_outlier_count_flagged_not_capped": 272
+    },
+    "sales_cycle_days_cleaning": {
+      "negative_values_replaced_with_nan": 22,
+      "negative_deal_ids": [
+        "DEAL501326",
+        "DEAL500927",
+        "DEAL504239",
+        "DEAL503492",
+        "DEAL501441",
+        "DEAL500487",
+        "DEAL500857",
+        "DEAL502016",
+        "DEAL500034",
+        "DEAL503685",
+        "DEAL503026",
+        "DEAL505316",
+        "DEAL503007",
+        "DEAL500257",
+        "DEAL504181",
+        "DEAL502965",
+        "DEAL503517",
+        "DEAL502834",
+        "DEAL500971",
+        "DEAL502432",
+        "DEAL500897",
+        "DEAL503726"
+      ],
+      "positive_fractional_values_rounded_to_int": 19,
+      "positive_fractional_deal_ids": [
+        "DEAL504087",
+        "DEAL500823",
+        "DEAL501417",
+        "DEAL504251",
+        "DEAL501221",
+        "DEAL505429",
+        "DEAL505026",
+        "DEAL503206",
+        "DEAL502238",
+        "DEAL502504",
+        "DEAL502100",
+        "DEAL503471",
+        "DEAL502371",
+        "DEAL503442",
+        "DEAL505285",
+        "DEAL502052",
+        "DEAL503109",
+        "DEAL500884",
+        "DEAL501312"
+      ]
+    },
+    "date_parsing": {
+      "parsing_conventions_verified": {
+        "YYYY-MM-DD": "ISO-8601 (unambiguous)",
+        "YYYY/MM/DD": "Year-first slash (unambiguous)",
+        "DD Mon YYYY": "Explicit month name (unambiguous)",
+        "DD-MM-YYYY": "Parsed ONLY when first field > 12 (DMY verified on 260 rows; 0 MDY)",
+        "MM/DD/YYYY": "Parsed ONLY when second field > 12 (MDY verified on 229 rows; 0 DMY)"
+      },
+      "pattern_counts_dedup": {
+        "iso_dash_ymd": 3850,
+        "named_month_dby": 427,
+        "iso_slash_ymd": 421,
+        "verified_dash_dmy": 260,
+        "verified_slash_mdy": 229,
+        "ambiguous_dash": 163,
+        "ambiguous_slash": 150
+      },
+      "verified_parsed_count": 5187,
+      "unresolved_ambiguous_count": 313,
+      "verified_date_min": "2023-01-01",
+      "verified_date_max": "2025-09-26",
+      "reference_date_for_days_since_reference": "2025-09-26",
+      "quarter_disambiguation_note": "ISO YYYY-MM-DD dates match the 'quarter' column only ~25.2% of the time (random chance), so 'quarter' cannot resolve ambiguous dates."
+    },
+    "won_lost_revenue_inconsistency": {
+      "rows_retained_unmodified": true,
+      "lost_with_positive_revenue_count": 1570,
+      "lost_positive_revenue_median": 9696.63,
+      "lost_positive_revenue_max": 53149.39,
+      "won_with_zero_revenue_count": 75,
+      "total_flagged_inconsistent": 1645
+    },
+    "target_distribution_cleaned": {
+      "deal_won_counts": {
+        "Lost": 3106,
+        "Won": 2394
+      },
+      "final_deal_revenue_summary": {
+        "min": 0.0,
+        "median": 14669.03,
+        "mean": 202403.21,
+        "max": 1460071.65
+      }
+    },
+    "lead_source_channel_summary_cleaned": {
+      "Event": {
+        "deals": 1097,
+        "won": 472,
+        "win_rate_pct": 43.03,
+        "mean_final_deal_revenue": 193954.23
+      },
+      "Inbound": {
+        "deals": 1136,
+        "won": 502,
+        "win_rate_pct": 44.19,
+        "mean_final_deal_revenue": 208624.08
+      },
+      "Outbound": {
+        "deals": 1084,
+        "won": 460,
+        "win_rate_pct": 42.44,
+        "mean_final_deal_revenue": 200220.65
+      },
+      "Partner": {
+        "deals": 1050,
+        "won": 443,
+        "win_rate_pct": 42.19,
+        "mean_final_deal_revenue": 194206.66
+      },
+      "Referral": {
+        "deals": 1133,
+        "won": 517,
+        "win_rate_pct": 45.63,
+        "mean_final_deal_revenue": 214030.65
+      }
+    },
+    "leakage_and_feature_governance": {
+      "identifier_columns_excluded": [
+        "deal_id",
+        "sales_rep_id"
+      ],
+      "audit_only_columns_excluded": [
+        "date_of_deal_creation",
+        "date_of_deal_creation_parsed",
+        "deal_amount_raw_format",
+        "flag_date_ambiguous",
+        "flag_deal_amount_was_negative",
+        "flag_deal_amount_iqr_outlier",
+        "flag_company_size_was_negative",
+        "flag_company_size_was_fractional",
+        "flag_company_size_iqr_outlier",
+        "flag_sales_cycle_was_negative",
+        "flag_sales_cycle_was_fractional",
+        "flag_revenue_outcome_inconsistent"
+      ],
+      "classification_cross_target_excluded": "final_deal_revenue",
+      "regression_cross_target_excluded": "deal_won",
+      "post_outcome_risk_columns": [
+        "deal_stage",
+        "sales_cycle_days",
+        "customer_satisfaction_score"
+      ],
+      "prediction_time_assessment": {
+        "deal_stage": {
+          "risk_level": "high",
+          "strict_pre_outcome_action": "exclude",
+          "rationale": "Includes 'Closed' stage, which in real-world CRM pipelines reflects end-of-cycle/outcome status and would not be known at early-pipeline scoring time (even though synthetic win rates across stages here are nearly uniform at ~42.6%-44.6%)."
+        },
+        "sales_cycle_days": {
+          "risk_level": "high",
+          "strict_pre_outcome_action": "exclude",
+          "rationale": "Total days from creation to close is only finalized once a deal closes (post-outcome). Production pre-close models should substitute elapsed days open as of the scoring snapshot."
+        },
+        "customer_satisfaction_score": {
+          "risk_level": "high",
+          "strict_pre_outcome_action": "exclude",
+          "rationale": "Post-transaction CSAT surveys are post-outcome. Historical account CSAT could legitimately exist for renewal deals only, but this dataset populates the score on non-renewal deals as well."
+        },
+        "discount_offered_percent": {
+          "risk_level": "moderate_conditional",
+          "strict_pre_outcome_action": "retain_with_caveat",
+          "rationale": "Offered discount is generally known during Proposal/Negotiation before outcome, though final approved discount can change at close. Retained for quote/proposal-stage scoring with explicit caveat; drop if scoring strictly at lead creation before pricing."
+        }
+      },
+      "imputation_policy": "NaNs are retained in data/processed/sales_deals_cleaned.csv. Imputation and scaling occur strictly inside train-fitted sklearn pipelines (build_preprocessor / build_modeling_splits)."
+    }
+  },
+  "validation": {
+    "all_checks_passed": true,
+    "checks_passed_count": 27,
+    "checks_total_count": 27,
+    "cleaned_dtypes": {
+      "deal_id": "string",
+      "sales_rep_id": "int64",
+      "industry": "str",
+      "company_size_employees": "Int64",
+      "lead_source": "str",
+      "deal_stage": "string",
+      "deal_amount_quoted": "float64",
+      "num_touchpoints": "int64",
+      "num_meetings": "int64",
+      "num_emails_exchanged": "int64",
+      "discount_offered_percent": "float64",
+      "sales_cycle_days": "Int64",
+      "competitor_involved": "str",
+      "region": "string",
+      "product_category": "string",
+      "renewal_flag": "string",
+      "account_tenure_years": "float64",
+      "customer_satisfaction_score": "float64",
+      "quarter": "string",
+      "rep_experience_years": "float64",
+      "proposal_customization_score": "float64",
+      "decision_maker_engagement_score": "float64",
+      "date_of_deal_creation": "string",
+      "final_deal_revenue": "float64",
+      "deal_won": "string",
+      "date_of_deal_creation_parsed": "datetime64[us]",
+      "days_since_reference": "Int64",
+      "deal_amount_raw_format": "string",
+      "flag_date_ambiguous": "bool",
+      "flag_deal_amount_was_negative": "bool",
+      "flag_deal_amount_iqr_outlier": "bool",
+      "flag_company_size_was_negative": "bool",
+      "flag_company_size_was_fractional": "bool",
+      "flag_company_size_iqr_outlier": "bool",
+      "flag_sales_cycle_was_negative": "bool",
+      "flag_sales_cycle_was_fractional": "bool",
+      "flag_revenue_outcome_inconsistent": "boolean"
+    },
+    "checks": [
+      {
+        "check": "raw_csv_sha256_unchanged",
+        "passed": true,
+        "detail": "before=033C857377BD04A6DD2C8DD538AC44F12466CEFB12BFAE4CEB14CC131ECB97D6, after=033C857377BD04A6DD2C8DD538AC44F12466CEFB12BFAE4CEB14CC131ECB97D6"
+      },
+      {
+        "check": "row_count_reconciled",
+        "passed": true,
+        "detail": "raw=5566 - exact_dups=66 => expected=5500, actual=5500"
+      },
+      {
+        "check": "no_duplicate_deal_ids",
+        "passed": true,
+        "detail": "duplicate_deal_ids=0, null_deal_ids=0"
+      },
+      {
+        "check": "no_exact_duplicate_rows",
+        "passed": true,
+        "detail": "exact_duplicate_rows=0"
+      },
+      {
+        "check": "inconsistent_won_lost_rows_retained",
+        "passed": true,
+        "detail": "expected=1645, actual=1645"
+      },
+      {
+        "check": "no_negative_values_deal_amount_quoted",
+        "passed": true,
+        "detail": "negative_count=0"
+      },
+      {
+        "check": "no_negative_values_company_size_employees",
+        "passed": true,
+        "detail": "negative_count=0"
+      },
+      {
+        "check": "no_negative_values_sales_cycle_days",
+        "passed": true,
+        "detail": "negative_count=0"
+      },
+      {
+        "check": "no_negative_values_final_deal_revenue",
+        "passed": true,
+        "detail": "negative_count=0"
+      },
+      {
+        "check": "integer_values_only_company_size_employees",
+        "passed": true,
+        "detail": "fractional_count=0"
+      },
+      {
+        "check": "integer_values_only_sales_cycle_days",
+        "passed": true,
+        "detail": "fractional_count=0"
+      },
+      {
+        "check": "deal_amount_quoted_is_float",
+        "passed": true,
+        "detail": "dtype=float64"
+      },
+      {
+        "check": "canonical_categories_industry",
+        "passed": true,
+        "detail": "observed=['BFSI', 'Education', 'Healthcare', 'Manufacturing', 'Retail', 'Technology'], unexpected=[]"
+      },
+      {
+        "check": "canonical_categories_competitor_involved",
+        "passed": true,
+        "detail": "observed=['No', 'Yes'], unexpected=[]"
+      },
+      {
+        "check": "canonical_categories_lead_source",
+        "passed": true,
+        "detail": "observed=['Event', 'Inbound', 'Outbound', 'Partner', 'Referral'], unexpected=[]"
+      },
+      {
+        "check": "canonical_categories_deal_stage",
+        "passed": true,
+        "detail": "observed=['Closed', 'Negotiation', 'Proposal', 'Prospecting', 'Qualification'], unexpected=[]"
+      },
+      {
+        "check": "canonical_categories_region",
+        "passed": true,
+        "detail": "observed=['APAC', 'Europe', 'LATAM', 'MEA', 'North America'], unexpected=[]"
+      },
+      {
+        "check": "canonical_categories_product_category",
+        "passed": true,
+        "detail": "observed=['Hardware', 'Services', 'Software', 'Subscription'], unexpected=[]"
+      },
+      {
+        "check": "canonical_categories_renewal_flag",
+        "passed": true,
+        "detail": "observed=['No', 'Yes'], unexpected=[]"
+      },
+      {
+        "check": "canonical_categories_quarter",
+        "passed": true,
+        "detail": "observed=['Q1', 'Q2', 'Q3', 'Q4'], unexpected=[]"
+      },
+      {
+        "check": "canonical_categories_deal_won",
+        "passed": true,
+        "detail": "observed=['Lost', 'Won'], unexpected=[]"
+      },
+      {
+        "check": "ambiguous_dates_audit_reconciled",
+        "passed": true,
+        "detail": "parsed_NaT=313, flag_true=313, audit_file_rows=313"
+      },
+      {
+        "check": "missing_values_retained_for_train_only_imputation",
+        "passed": true,
+        "detail": "nan_counts={'industry': 389, 'company_size_employees': 256, 'deal_amount_quoted': 483, 'sales_cycle_days': 386, 'customer_satisfaction_score': 393, 'decision_maker_engagement_score': 217}"
+      },
+      {
+        "check": "no_leakage_classification_strict_True",
+        "passed": true,
+        "detail": "feature_count=18, leaked=[]"
+      },
+      {
+        "check": "no_leakage_classification_strict_False",
+        "passed": true,
+        "detail": "feature_count=21, leaked=[]"
+      },
+      {
+        "check": "no_leakage_regression_strict_True",
+        "passed": true,
+        "detail": "feature_count=18, leaked=[]"
+      },
+      {
+        "check": "no_leakage_regression_strict_False",
+        "passed": true,
+        "detail": "feature_count=21, leaked=[]"
+      }
+    ]
+  },
+  "output_files": {
+    "cleaned_csv": "D:\\HCL_Sales_ML_Project\\data\\processed\\sales_deals_cleaned.csv",
+    "ambiguous_dates_csv": "D:\\HCL_Sales_ML_Project\\outputs\\metrics\\ambiguous_dates_audit.csv",
+    "quality_report_json": "D:\\HCL_Sales_ML_Project\\outputs\\metrics\\data_quality_summary.json"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "task": "regression",
+  "target": "final_deal_revenue",
+  "primary_scope": "all_deals (n=5,500) per brief & Q69 \u2014 unconditional expected revenue without leaking deal_won",
+  "strict_pre_outcome": true,
+  "train_rows": 4400,
+  "test_rows": 1100,
+  "train_win_rate_used_for_heuristic": 0.435,
+  "finance_flat_win_rate_heuristic": {
+    "r2": -0.4258,
+    "rmse": 352161.21,
+    "mae": 249246.23
+  },
+  "best_overall_model": "Random Forest Regressor (Tuned)",
+  "best_overall_metrics": {
+    "r2": 0.1473,
+    "rmse": 272334.22,
+    "mae": 219279.49
+  },
+  "rf_gridsearch_best_params": {
+    "model__max_depth": 10,
+    "model__min_samples_leaf": 10
+  },
+  "rf_gridsearch_best_cv_r2": 0.1907,
+  "won_only_diagnostic_best": {
+    "model": "Random Forest Regressor",
+    "r2": 0.9031,
+    "rmse": 99364.14,
+    "mae": 40093.36
+  },
+  "sensitivity_checks_supplementary": {
+    "rf_strict_pre_outcome_false": {
+      "r2": 0.1305,
+      "rmse": 275016.58,
+      "mae": 220622.57
+    },
+    "rf_log1p_deal_amount_quoted": {
+      "r2": 0.1309,
+      "rmse": 274947.72,
+      "mae": 220450.39
+    }
+  },
+  "target_benchmarks": {
+    "r2_target_0.65_met": false,
+    "rmse_target_60000_met": false
+  },
+  "focus_channel_metrics_best_model": [
+    {
+      "lead_source": "Event",
+      "n_test": 228,
+      "mean_actual": 188769.78,
+      "mean_predicted": 202981.06,
+      "r2": 0.1337,
+      "rmse": 265516.67,
+      "mae": 216723.73,
+      "is_focus_channel": true
+    },
+    {
+      "lead_source": "Partner",
+      "n_test": 208,
+      "mean_actual": 195330.99,
+      "mean_predicted": 203196.51,
+      "r2": 0.1476,
+      "rmse": 279148.17,
+      "mae": 223375.99,
+      "is_focus_channel": true
+    }
+  ]
+}

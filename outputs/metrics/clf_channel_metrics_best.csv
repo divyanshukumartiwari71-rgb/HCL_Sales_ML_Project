@@ -1,0 +1,6 @@
+lead_source,n_test,won_count,win_rate_pct,accuracy,precision,recall,f1,roc_auc,pr_auc,is_focus_channel
+Event,217,98,45.16,0.553,0.5053,0.4898,0.4974,0.5972,0.585,True
+Inbound,251,102,40.64,0.6574,0.569,0.6471,0.6055,0.7264,0.6663,False
+Outbound,209,94,44.98,0.6029,0.5604,0.5426,0.5514,0.6854,0.6564,False
+Partner,199,82,41.21,0.5779,0.4889,0.5366,0.5116,0.6282,0.5514,True
+Referral,224,103,45.98,0.6518,0.6106,0.6699,0.6389,0.7105,0.6907,False

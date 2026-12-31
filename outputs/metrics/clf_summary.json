@@ -1,0 +1,120 @@
+{
+  "task": "classification",
+  "target": "deal_won",
+  "strict_pre_outcome": true,
+  "train_rows": 4400,
+  "test_rows": 1100,
+  "numeric_features": [
+    "company_size_employees",
+    "deal_amount_quoted",
+    "num_touchpoints",
+    "num_meetings",
+    "num_emails_exchanged",
+    "discount_offered_percent",
+    "account_tenure_years",
+    "rep_experience_years",
+    "proposal_customization_score",
+    "decision_maker_engagement_score",
+    "days_since_reference"
+  ],
+  "categorical_features": [
+    "industry",
+    "lead_source",
+    "competitor_involved",
+    "region",
+    "product_category",
+    "renewal_flag",
+    "quarter"
+  ],
+  "best_core_model": "Naive Bayes",
+  "best_overall_model": "Logistic Regression (Balanced)",
+  "best_overall_metrics": {
+    "accuracy": 0.6109,
+    "precision": 0.5505,
+    "recall": 0.5804,
+    "f1": 0.565,
+    "roc_auc": 0.6723,
+    "pr_auc": 0.6273,
+    "tn": 394,
+    "fp": 227,
+    "fn": 201,
+    "tp": 278
+  },
+  "rf_gridsearch_best_params": {
+    "model__class_weight": "balanced",
+    "model__max_depth": 6,
+    "model__n_estimators": 100
+  },
+  "rf_gridsearch_best_cv_f1": 0.5751,
+  "decision_tree_overfitting_check": {
+    "max_depth_6_train_acc": 0.6734,
+    "max_depth_6_test_acc": 0.5827,
+    "max_depth_6_gap": 0.0907,
+    "unlimited_train_acc": 1.0,
+    "unlimited_test_acc": 0.5373,
+    "unlimited_gap": 0.4627
+  },
+  "best_model_5fold_cv_f1_train": {
+    "mean": 0.5845,
+    "std": 0.0233,
+    "folds": [
+      0.5853,
+      0.6032,
+      0.5963,
+      0.5394,
+      0.5981
+    ]
+  },
+  "best_core_3seed_test_f1": {
+    "seed_1": 0.5055,
+    "seed_2": 0.4431,
+    "seed_3": 0.4676
+  },
+  "sensitivity_checks_supplementary": {
+    "rf_strict_pre_outcome_false": {
+      "accuracy": 0.6173,
+      "f1": 0.4439,
+      "roc_auc": 0.655,
+      "note": "Adds deal_stage, sales_cycle_days, customer_satisfaction_score (post-outcome risk)."
+    },
+    "rf_log1p_deal_amount_quoted": {
+      "accuracy": 0.6155,
+      "f1": 0.4485,
+      "roc_auc": 0.6589
+    }
+  },
+  "target_benchmarks": {
+    "accuracy_target_0.80_met": false,
+    "roc_auc_target_0.76_met": false,
+    "f1_target_0.75_met": false,
+    "crm_baseline_status": "NOT COMPARED \u2014 No CRM native probability-to-close column exists in sales_deals_revenue.csv. Cannot claim the CRM baseline was beaten."
+  },
+  "focus_channel_metrics_best_model": [
+    {
+      "lead_source": "Event",
+      "n_test": 217,
+      "won_count": 98,
+      "win_rate_pct": 45.16,
+      "accuracy": 0.553,
+      "precision": 0.5053,
+      "recall": 0.4898,
+      "f1": 0.4974,
+      "roc_auc": 0.5972,
+      "pr_auc": 0.585,
+      "is_focus_channel": true
+    },
+    {
+      "lead_source": "Partner",
+      "n_test": 199,
+      "won_count": 82,
+      "win_rate_pct": 41.21,
+      "accuracy": 0.5779,
+      "precision": 0.4889,
+      "recall": 0.5366,
+      "f1": 0.5116,
+      "roc_auc": 0.6282,
+      "pr_auc": 0.5514,
+      "is_focus_channel": true
+    }
+  ]
+}

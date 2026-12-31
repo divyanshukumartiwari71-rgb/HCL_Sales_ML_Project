@@ -1,0 +1,7 @@
+model,model_type,r2,rmse,mae
+Random Forest Regressor (Tuned),tuned_variant,0.1473,272334.22,219279.49
+Random Forest Regressor,required_regressor,0.1346,274368.31,219949.54
+Linear Regression,required_regressor,0.0656,285090.25,228660.92
+KNN Regressor,required_regressor,-0.0382,300501.37,236641.34
+Decision Tree Regressor,required_regressor,-0.0801,306517.98,224545.62
+Flat Win-Rate Heuristic,finance_baseline,-0.4258,352161.21,249246.23

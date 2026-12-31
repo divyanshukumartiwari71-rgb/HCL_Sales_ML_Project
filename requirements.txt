@@ -1,0 +1,16 @@
+# Core data manipulation and numerical computing
+pandas
+numpy
+
+# Data visualization
+matplotlib
+seaborn
+
+# Machine learning, statistics, and model serialization
+scikit-learn
+scipy
+joblib
+
+# Interactive notebooks
+jupyter
+ipykernel

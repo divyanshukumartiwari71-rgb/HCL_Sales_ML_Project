@@ -1,0 +1,5 @@
+model,r2,rmse,mae
+Random Forest Regressor,0.9031,99364.14,40093.36
+Decision Tree Regressor,0.8824,109487.55,44739.22
+KNN Regressor,0.4652,233489.52,188293.52
+Linear Regression,0.1554,293416.41,181069.48
