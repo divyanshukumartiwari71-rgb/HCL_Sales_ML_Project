@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any
 
 import matplotlib
-matplotlib.use("Agg")  # Non-interactive backend for reproducible file output
+matplotlib.use("Agg")  # Render PNGs headlessly without needing a GUI window.
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -35,7 +35,6 @@ from sklearn.metrics import (
 
 import config
 
-# Clean consistent plotting style
 sns.set_theme(style="whitegrid", context="notebook")
 PALETTE = sns.color_palette("Set2")
 
@@ -168,9 +167,7 @@ def save_plot(figure: plt.Figure, output_path: Path) -> None:
     plt.close(figure)
 
 
-# ---------------------------------------------------------------------------
-# Classification plots
-# ---------------------------------------------------------------------------
+# ---- Classification plots ----
 
 def plot_classification_comparison(comparison_df: pd.DataFrame, output_path: Path | None = None) -> Path:
     """Bar chart comparing Accuracy, F1, and ROC-AUC against target benchmarks."""
@@ -334,9 +331,7 @@ def plot_knn_elbow(elbow_df: pd.DataFrame, output_path: Path | None = None) -> P
     return dest
 
 
-# ---------------------------------------------------------------------------
-# Regression plots
-# ---------------------------------------------------------------------------
+# ---- Regression plots ----
 
 def plot_regression_comparison(comparison_df: pd.DataFrame, output_path: Path | None = None) -> Path:
     """Side-by-side R2 and RMSE comparison across regression models & baseline."""

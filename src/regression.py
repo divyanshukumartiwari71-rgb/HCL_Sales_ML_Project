@@ -148,7 +148,7 @@ def run_regression_pipeline() -> dict[str, Any]:
     config.ensure_directories()
     df = pd.read_csv(config.CLEANED_DATA_FILE)
 
-    # Primary regression scope: ALL deals, strict pre-outcome features (Q69)
+    # Primary benchmark uses all deals (Won + Lost) so deal_won is not required at inference time.
     splits = prepare_features(
         df,
         task="regression",
@@ -164,7 +164,7 @@ def run_regression_pipeline() -> dict[str, Any]:
     rows: list[dict[str, Any]] = []
     fitted_models: dict[str, Pipeline] = {}
 
-    # 1. Finance flat win-rate heuristic baseline (fit win rate & median quote on train ONLY)
+    # Fit win rate and median quote on training rows only to avoid test leakage in the heuristic.
     train_win_rate = float((df.loc[X_train.index, "deal_won"] == "Won").mean())
     train_quote_med = float(X_train["deal_amount_quoted"].median())
     heuristic_pred = X_test["deal_amount_quoted"].fillna(train_quote_med).to_numpy(dtype=float) * train_win_rate

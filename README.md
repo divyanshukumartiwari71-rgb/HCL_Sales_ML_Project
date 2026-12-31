@@ -42,7 +42,8 @@ This project builds and rigorously evaluates a two-target Machine Learning workf
 - **Shape:** `5,566` raw rows × `25` columns → **`5,500` unique rows** after removing `66` exact duplicates (`1.19%`).
 - **Targets:** `deal_won` (`Lost`: `3,106` / `56.47%`; `Won`: `2,394` / `43.53%`) and `final_deal_revenue` (continuous, `0.00` to `1,460,071.65`).
 - **Key anomalies handled:** Currency-formatted strings (`$` and `INR` sharing the same empirical scale — no unsupported FX conversion), `313` ambiguous date strings preserved in `outputs/metrics/ambiguous_dates_audit.csv`, casing/whitespace standardization (preserving `BFSI`), `lead_source` typos (`Outboud`/`Referal`), negative impossible values replaced with `NaN`, and `1,645` Won/Lost revenue inconsistencies retained and flagged (`flag_revenue_outcome_inconsistent`, excluded from model features).
-- **Distribution Note:** Confirm sharing permissions before committing raw/processed CSV datasets to a public repository.
+- **Distribution Note:** Raw and processed CSV files are excluded from this public repository (`.gitignore`). Confirm sharing permissions before publishing datasets; keep them locally under `data/raw/` and `data/processed/` to re-run pipelines.
+- **Notebook Demo Artifacts:** Q86 notebook demo saves (`outputs/metrics/nb_q86_*.joblib`) are local-only and excluded from Git so frozen models in `models/` remain untouched.
 
 ---
 
@@ -178,6 +179,7 @@ HCL_Sales_ML_Project/
 │   ├── project_requirements_audit.md
 │   ├── model_validation_audit.md
 │   ├── notebook_execution_summary.md
+│   ├── final_project_completeness_audit.md
 │   └── sales_Project_Brief.docx
 ├── config.py
 ├── requirements.txt

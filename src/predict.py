@@ -1,12 +1,6 @@
-"""Inference utilities for loading saved model Pipelines and predicting.
+"""Load the saved best Pipelines and run sanity-check predictions on held-out rows.
 
-Loads ``models/best_classifier.joblib`` and ``models/best_regressor.joblib``,
-verifies predictions on held-out sample records (including Partner and Event
-deals), and exports sample verification predictions to
-``outputs/metrics/sample_predictions_test.csv``.
-
-Run directly:
-
+Usage:
     python -m src.predict
 """
 
@@ -47,7 +41,7 @@ def run_sample_inference_test(n_per_channel: int = 2) -> pd.DataFrame:
     clf_splits = prepare_features(df, task="classification", strict_pre_outcome=True, random_state=config.RANDOM_STATE)
     reg_splits = prepare_features(df, task="regression", strict_pre_outcome=True, random_state=config.RANDOM_STATE)
 
-    # Pick sample rows held out by BOTH classification and regression splits
+    # Intersect both test splits so neither model saw these sample rows during training.
     common_test_idx = clf_splits["X_test"].index.intersection(reg_splits["X_test"].index)
     test_meta = df.loc[
         common_test_idx,
@@ -64,7 +58,7 @@ def run_sample_inference_test(n_per_channel: int = 2) -> pd.DataFrame:
     clf_prob = clf_model.predict_proba(X_sample)[:, 1]
     reg_pred = reg_model.predict(X_sample)
 
-    # Sanity-check single-row inference as well
+    # Confirm single-row prediction works with finite outputs and valid probability range.
     one_row_prob = float(clf_model.predict_proba(X_sample.iloc[[0]])[:, 1][0])
     one_row_rev = float(reg_model.predict(X_sample.iloc[[0]])[0])
     assert np.isfinite(one_row_prob) and 0.0 <= one_row_prob <= 1.0

@@ -50,9 +50,7 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 import config
 
-# ---------------------------------------------------------------------------
-# Verified categorical mappings & domain reference sets
-# ---------------------------------------------------------------------------
+# ---- Verified categorical mappings and allowed values ----
 
 INDUSTRY_MAP: dict[str, str] = {
     "bfsi": "BFSI",
@@ -85,9 +83,7 @@ CANONICAL_CATEGORIES: dict[str, set[str]] = {
     "deal_won": {"Lost", "Won"},
 }
 
-# ---------------------------------------------------------------------------
-# Explicit feature exclusions & prediction-time leakage assessment
-# ---------------------------------------------------------------------------
+# ---- Columns excluded from model features and leakage notes ----
 
 IDENTIFIER_COLUMNS: tuple[str, ...] = ("deal_id", "sales_rep_id")
 
@@ -162,9 +158,7 @@ _RE_DD_MM_SLASH = re.compile(r"^(\d{2})/(\d{2})/(\d{4})$")
 _RE_NAMED_MONTH = re.compile(r"^\d{2} [A-Za-z]{3} \d{4}$")
 
 
-# ---------------------------------------------------------------------------
-# Integrity & loading helpers
-# ---------------------------------------------------------------------------
+# ---- File integrity and loading helpers ----
 
 def compute_sha256(file_path: Path) -> str:
     """Compute uppercase hexadecimal SHA-256 checksum for a file."""
@@ -199,9 +193,7 @@ def load_raw_data(file_path: Path | None = None) -> pd.DataFrame:
     )
 
 
-# ---------------------------------------------------------------------------
-# Parsing & cleaning helpers
-# ---------------------------------------------------------------------------
+# ---- Value parsing and cleaning helpers ----
 
 def _classify_currency_format(raw_value: Any) -> str:
     """Classify the original textual format of a ``deal_amount_quoted`` cell."""
@@ -321,9 +313,7 @@ def _compute_missing_summary(df: pd.DataFrame) -> dict[str, dict[str, float | in
     return summary
 
 
-# ---------------------------------------------------------------------------
-# Main cleaning orchestration
-# ---------------------------------------------------------------------------
+# ---- End-to-end cleaning workflow ----
 
 def clean_data(raw_df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, dict[str, Any]]:
     """Apply all approved cleaning rules without mutating ``raw_df``.
@@ -365,7 +355,7 @@ def clean_data(raw_df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, dict[s
     )
     lead_source_raw_typos = int(df["lead_source"].isin(LEAD_SOURCE_TYPO_MAP.keys()).sum())
 
-    # Map industry using lowercase stripped key to preserve BFSI acronym
+    # Use a lowercase key lookup so "BFSI" stays uppercase instead of becoming "Bfsi".
     df["industry"] = df["industry"].apply(
         lambda x: INDUSTRY_MAP.get(str(x).strip().lower(), str(x).strip())
         if pd.notna(x)
@@ -390,14 +380,14 @@ def clean_data(raw_df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, dict[s
     parsed_daq = df["deal_amount_quoted"].apply(_parse_currency_value).astype(float)
     parse_introduced_nulls = int(parsed_daq.isna().sum()) - orig_daq_missing
 
-    # Record negative deal amounts BEFORE converting them to NaN
+    # Keep raw negative rows instead of taking abs(), because some negatives are noisy outliers.
     neg_daq_mask = parsed_daq.notna() & (parsed_daq < 0)
     neg_daq_ids = df.loc[neg_daq_mask, "deal_id"].astype(str).tolist()
     df["flag_deal_amount_was_negative"] = neg_daq_mask
     parsed_daq = parsed_daq.mask(neg_daq_mask, np.nan)
     df["deal_amount_quoted"] = parsed_daq
 
-    # High-value IQR outlier flag ONLY — do NOT cap or divide!
+    # Keep large values intact and only attach an audit flag; compare transforms during modeling.
     daq_bounds = _compute_iqr_bounds(df["deal_amount_quoted"])
     daq_outlier_mask = df["deal_amount_quoted"].notna() & (
         (df["deal_amount_quoted"] < daq_bounds["lower_fence"])
@@ -638,9 +628,7 @@ def _summarize_lead_sources(df: pd.DataFrame) -> dict[str, dict[str, float | int
     return summary
 
 
-# ---------------------------------------------------------------------------
-# Feature governance & leakage-safe modeling pipeline builders
-# ---------------------------------------------------------------------------
+# ---- Feature selection and train-only sklearn preprocessors ----
 
 def get_feature_columns(
     df: pd.DataFrame,
@@ -768,9 +756,7 @@ def prepare_features(
     }
 
 
-# ---------------------------------------------------------------------------
-# Validation checks
-# ---------------------------------------------------------------------------
+# ---- Automated post-cleaning validation checks ----
 
 def validate_cleaned_data(
     raw_df: pd.DataFrame,

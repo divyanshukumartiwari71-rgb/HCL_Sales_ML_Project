@@ -70,6 +70,7 @@ def build_classifiers(
     random_state: int = config.RANDOM_STATE,
 ) -> dict[str, Pipeline]:
     """Initialize the five required classification algorithms inside leakage-safe Pipelines."""
+    # Only scale features for linear, distance, and Gaussian models; trees ignore scale.
     return {
         "Logistic Regression": Pipeline(
             [
@@ -197,7 +198,7 @@ def run_classification_pipeline() -> dict[str, Any]:
     fitted_models: dict[str, Pipeline] = {}
     roc_payload: dict[str, tuple[np.ndarray, np.ndarray, float]] = {}
 
-    # 1. Dummy majority-class baseline (NOT the CRM native score)
+    # Dummy baseline checks class imbalance floor; it is NOT the CRM native score.
     dummy = Pipeline(
         [
             ("preprocessor", build_preprocessor(num_f, cat_f, scale_numeric=False)),
@@ -394,7 +395,7 @@ def run_classification_pipeline() -> dict[str, Any]:
         channel_all_rows.append(cdf)
     save_dataframe(pd.concat(channel_all_rows, ignore_index=True), config.METRICS_DIR / "clf_channel_metrics_all_models.csv")
 
-    # 10. Threshold sweep 0.1..0.9 for best classifier (Q89)
+    # Exploratory Q89 sweep on X_test; do not report t=0.4 as a validation-selected threshold.
     sweep_rows: list[dict[str, Any]] = []
     for thr in np.round(np.arange(0.1, 1.0, 0.1), 1):
         yp = (best_prob >= thr).astype(int)
@@ -423,7 +424,7 @@ def run_classification_pipeline() -> dict[str, Any]:
     ).sort_values("gini_importance", ascending=False)
     save_dataframe(rf_imp_df, config.METRICS_DIR / "clf_rf_feature_importance.csv")
 
-    # Permutation importance on raw input columns for the selected best model (leakage-safe)
+    # Evaluate permutation importance post-hoc on X_test (not used for feature selection).
     perm_res = permutation_importance(
         best_model,
         X_test,

@@ -1,12 +1,8 @@
-"""Configuration settings for the HCL Sales Intelligence & Revenue Forecasting project.
-
-Centralizes directory paths, dataset constants, reproducibility defaults, and
-expected raw-file integrity checks.
-"""
+"""Shared paths, target names, and reproducibility defaults for the project."""
 
 from pathlib import Path
 
-# Project root directory
+# Kept relative to config.py so the project runs cleanly from any working directory.
 PROJECT_ROOT: Path = Path(__file__).resolve().parent
 
 # Data directories
@@ -26,6 +22,7 @@ REPORT_DIR: Path = PROJECT_ROOT / "report"
 
 # Dataset file paths
 RAW_DATA_FILE: Path = RAW_DATA_DIR / "sales_deals_revenue.csv"
+# Expected SHA-256 of the untouched raw export; preprocessing checks against this.
 RAW_DATA_SHA256: str = (
     "033C857377BD04A6DD2C8DD538AC44F12466CEFB12BFAE4CEB14CC131ECB97D6"
 )
@@ -37,7 +34,7 @@ AMBIGUOUS_DATES_AUDIT_FILE: Path = METRICS_DIR / "ambiguous_dates_audit.csv"
 CLASSIFICATION_TARGET: str = "deal_won"
 REGRESSION_TARGET: str = "final_deal_revenue"
 
-# General reproducibility and split defaults
+# Fixed seed and split ratio so all experiments share the same train/test partitions.
 RANDOM_STATE: int = 42
 TEST_SIZE: float = 0.2
 
