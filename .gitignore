@@ -44,6 +44,10 @@ desktop.ini
 .vscode/
 .idea/
 
+# Exclude dataset CSVs from public repository (keep untouched on disk)
+data/raw/*.csv
+data/processed/*.csv
+
 # Exclude duplicate notebook Q86 demo artifacts while keeping frozen models/
 outputs/metrics/nb_q86_*.joblib
 !models/
